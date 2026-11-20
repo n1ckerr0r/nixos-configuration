@@ -1,13 +1,13 @@
 { inputs, pkgs, ... }:
 
 let
-  codexPackage = pkgs.stdenvNoCC.mkDerivation {
+  codexPackage = pkgs.stdenvNoCC.mkDerivation rec {
     pname = "codex";
-    version = "0.166.0";
+    version = "0.171.0";
 
     src = pkgs.fetchurl {
-      url = "https://registry.npmjs.org/@openai/codex/-/codex-0.166.0-linux-x64.tgz";
-      hash = "sha512-CxDm3+D1cpbGJeHrdzINoG+3wn9BVncP4qpZaaNYkxe8iPtRJOYyCJnnPoVjWRIBvI9vPKbRoifsMSA5xDaUpw==";
+      url = "https://registry.npmjs.org/@openai/codex/-/codex-${version}-linux-x64.tgz";
+      hash = "sha512-l66NZkQgdk2C3pbcfULDz42yEUB581MVA6I+Y43Wp4OIqEy73HCdmZ0GTjeAHY2ycuH4N00d9VsLrwT1jxshTw==";
     };
 
     sourceRoot = "package";
