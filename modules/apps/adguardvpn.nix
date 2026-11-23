@@ -40,31 +40,6 @@ let
                   return value
                 }
 
-                function join(labels, start, stop, result, i) {
-                  result = labels[start]
-                  for (i = start + 1; i <= stop; i++) {
-                    result = result "." labels[i]
-                  }
-                  return result
-                }
-
-                function registrable_domain(host, labels, count, suffix2) {
-                  host = tolower(host)
-                  sub(/^www[.]/, "", host)
-                  count = split(host, labels, ".")
-
-                  if (count < 3) {
-                    return host
-                  }
-
-                  suffix2 = labels[count - 1] "." labels[count]
-                  if (suffix2 ~ /^(spb|msk|com|net|org|edu|gov|ac|co)[.](ru|uk)$/) {
-                    return join(labels, count - 2, count)
-                  }
-
-                  return labels[count - 1] "." labels[count]
-                }
-
                 {
                   value = trim($0)
                   sub(/^[a-z][a-z0-9+.-]*:\/\//, "", value)
@@ -79,11 +54,18 @@ let
                     value = "spotify.com"
                   }
 
-                  if (value !~ /^[A-Za-z0-9.-]+$/ || value !~ /[.]/) {
+                  value = tolower(value)
+                  if (length(value) > 253 || value !~ /^[a-z0-9.-]+$/ || value !~ /[.]/) {
                     exit 1
                   }
-
-                  print registrable_domain(value)
+                  count = split(value, labels, ".")
+                  for (i = 1; i <= count; i++) {
+                    if (length(labels[i]) == 0 || length(labels[i]) > 63 ||
+                        labels[i] !~ /^[a-z0-9]/ || labels[i] !~ /[a-z0-9]$/) {
+                      exit 1
+                    }
+                  }
+                  print value
                 }
               ' <<< "$input"
             }

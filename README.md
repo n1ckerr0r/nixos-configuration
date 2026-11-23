@@ -141,6 +141,25 @@ shared package location.
 address-list downloader, marker, timer and cached routes were removed because
 country-wide routing is unnecessary.
 
+Add a domain or a URL to the bypass list (the command prompts for sudo):
+
+```sh
+adguardvpn-exclude 'https://example.ru/page'
+adguardvpn-sites add api.example.ru
+adguardvpn-sites list
+adguardvpn-sites status api.example.ru
+adguardvpn-sites remove api.example.ru
+```
+
+Entries are stored in `/var/lib/adguardvpn-bypass/domains` and persist across
+reboots. Rules are applied on changes and refreshed every 30 minutes. The exact
+hostname and its `www` variant are resolved; subdomains are not automatically
+included, so add any other hostnames a site needs separately. Routing is based
+on resolved IP addresses, so sites sharing an IP can also bypass the VPN, and
+DNS changes can take until the next refresh to be reflected. Browser-specific
+DNS or cached addresses can produce different results. `status` reports the
+routes for currently resolved addresses, not every connection a site makes.
+
 Yandex Browser uses an independent direct route. It connects to a loopback-only
 Dante SOCKS proxy; connections owned by the dedicated `dante` user match a
 higher-priority `uidrange` rule and select the normal `main` routing table before
