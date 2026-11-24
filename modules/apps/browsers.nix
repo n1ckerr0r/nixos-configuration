@@ -28,6 +28,7 @@ let
 in
 {
   environment.systemPackages = [
+    pkgs.firefox
     pkgs.google-chrome
     yandexBrowserDirect
   ];
