@@ -53,6 +53,7 @@ in
   '';
 
   environment.systemPackages = with pkgs; [
+    cisco-packet-tracer_9
     discordPackage
     telegram-desktop
     obsidian

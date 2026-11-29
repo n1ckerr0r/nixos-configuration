@@ -121,6 +121,20 @@ Yandex Browser and Claude Desktop are different: their flakes repackage the
 official DEB releases into Nix derivations, so they remain declarative and do
 not use host `apt` or `dpkg`.
 
+### Cisco Packet Tracer
+
+Packet Tracer 9 is installed through nixpkgs, but Cisco requires downloading its
+installer manually. Before rebuilding, download `CiscoPacketTracer_900_Ubuntu_64bit.deb`
+from [Cisco Networking Academy](https://www.netacad.com/resources/lab-downloads),
+then add it to the Nix store:
+
+```sh
+nix-prefetch-url --type sha256 file://$HOME/Downloads/CiscoPacketTracer_900_Ubuntu_64bit.deb
+```
+
+The package checks the installer against the hash pinned in nixpkgs. After the
+rebuild, start it from the application menu or run `packettracer9`.
+
 ### DEB packages
 
 The NixOS host does not support installing packages directly with `apt` or
