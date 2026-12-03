@@ -37,6 +37,12 @@ let
       system = pkgs.stdenv.hostPlatform.system;
       config.allowUnfree = true;
     }).discord;
+
+  chatgptPackage =
+    (import inputs.chatgpt-nixpkgs {
+      system = pkgs.stdenv.hostPlatform.system;
+      config.allowUnfree = true;
+    }).chatgpt;
 in
 
 {
@@ -62,6 +68,7 @@ in
 
   home.packages = with pkgs; [
     codexPackage
+    chatgptPackage
     translate-shell
     chromium
     discordPackage

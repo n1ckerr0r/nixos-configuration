@@ -15,6 +15,10 @@
     # on a recent nixpkgs snapshot without upgrading the rest of the system.
     discord-nixpkgs.url = "tarball+https://github.com/NixOS/nixpkgs/archive/d357a2b54f0b6dc4aeb4e993190a52cf151b6f24.tar.gz";
 
+    # The main nixpkgs pin predates Linux support in the ChatGPT desktop app.
+    # Update only ChatGPT (including Codex) from this separate snapshot.
+    chatgpt-nixpkgs.url = "github:NixOS/nixpkgs/c555305170f8bdcc9d420912c04cdf3d6d61d08c";
+
     # User-level configuration manager.
     home-manager = {
       url = "github:nix-community/home-manager/master";
